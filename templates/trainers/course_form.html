@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ heading }} | SkillSphere{% endblock %}
+{% block content %}
+<div style="max-width:760px;margin:35px auto;padding:28px;background:#fff;border-radius:12px;box-shadow:0 4px 18px #0001;">
+  <h1>{{ heading }}</h1>
+  <form method="post">{% csrf_token %}{{ form.non_field_errors }}
+    {% for field in form %}<div style="margin:16px 0;"><label for="{{ field.id_for_label }}" style="display:block;font-weight:bold;margin-bottom:6px;">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}
+    <button type="submit" style="background:#2563eb;color:#fff;border:0;padding:12px 20px;border-radius:7px;cursor:pointer;">Save Course</button>
+    <a href="{% url 'trainer_dashboard' %}" style="margin-left:12px;">Cancel</a>
+  </form>
+</div>
+{% endblock %}

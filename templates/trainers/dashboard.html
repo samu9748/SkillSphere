@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Trainer Dashboard | SkillSphere{% endblock %}
+
+{% block extra_css %}
+<style>
+    .trainer-wrap { max-width: 1100px; margin: 35px auto; padding: 20px; }
+    .trainer-hero { background: linear-gradient(120deg, #172554, #2563eb); color: white; padding: 30px; border-radius: 14px; margin-bottom: 22px; }
+    .trainer-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .stat, .course { background: white; padding: 22px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .stat strong { display: block; font-size: 28px; margin-top: 8px; color: #172554; }
+    .course { margin-bottom: 14px; }
+    .course h3 { color: #172554; margin-bottom: 8px; }
+    .muted { color: #64748b; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="trainer-wrap">
+    <section class="trainer-hero">
+        <h1>Welcome, {{ trainer.full_name }}</h1>
+        <p>Trainer Dashboard · {{ trainer.trainer_id }}</p>
+        <p>{{ trainer.specialization }}</p>
+    </section>
+
+    <section class="trainer-stats">
+        <div class="stat">Assigned Courses<strong>{{ total_courses }}</strong></div>
+        <div class="stat">Enrolled Students<strong>{{ total_students }}</strong></div>
+        <div class="stat">Experience<strong>{{ trainer.experience }} years</strong></div>
+    </section>
+
+    <h2>My Courses</h2>
+    <p style="margin:12px 0 20px;"><a href="{% url 'trainer_course_create' %}" style="background:#2563eb;color:white;padding:10px 16px;border-radius:7px;text-decoration:none;">+ Create Course</a></p>
+    {% for course in courses %}
+        <article class="course">
+            <h3>{{ course.course_name }} ({{ course.course_id }})</h3>
+            <p class="muted">{{ course.duration }} · {{ course.get_status_display }}</p>
+            <p>{{ course.description }}</p>
+            <p>Start: {{ course.start_date|date:"d M Y" }} · End: {{ course.end_date|date:"d M Y" }}</p>
+            <p>Students enrolled: {{ course.active_enrollment_count }}</p>
+            <p><a href="{% url 'trainer_course_edit' course.id %}">Edit Course</a></p>
+            <h4>Student Progress</h4>
+            {% for enrollment in course.enrollments.all %}
+                {% if enrollment.status != 'cancelled' %}
+                <form method="post" action="{% url 'trainer_update_progress' enrollment.id %}" style="display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap;">
+                    {% csrf_token %}<span>{{ enrollment.student.full_name }} ({{ enrollment.status }})</span>
+                    <input type="number" name="progress" min="0" max="100" value="{{ enrollment.progress }}" required style="width:85px;padding:6px;">
+                    <button type="submit">Update Progress</button>
+                </form>
+                {% endif %}
+            {% empty %}<p class="muted">No student enrollments yet.</p>{% endfor %}
+        </article>
+    {% empty %}
+        <p class="course">No courses have been assigned to you yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

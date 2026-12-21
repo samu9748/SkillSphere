@@ -1,0 +1,123 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Login | SkillSphere{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 60px 20px;
+    }
+
+    .login-card {
+        background: white;
+        width: 100%;
+        max-width: 420px;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    .login-card h2 {
+        text-align: center;
+        color: #172554;
+        margin-bottom: 10px;
+    }
+
+    .login-card p {
+        text-align: center;
+        color: #64748b;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        outline: none;
+    }
+
+    .form-group input:focus {
+        border-color: #2563eb;
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 13px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .login-btn:hover {
+        background: #172554;
+    }
+
+    .signup-link {
+        margin-top: 22px;
+        text-align: center;
+    }
+
+    .signup-link a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: bold;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-container">
+
+    <div class="login-card">
+
+        <h2>Welcome Back!</h2>
+        <p>Login to your SkillSphere account</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password"
+                       placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+        </form>
+        <p style="margin-top:12px;"><a href="{% url 'password_reset' %}">Forgot password?</a></p>
+
+        <div class="signup-link">
+            Don't have an account?
+            <a href="/signup/">Sign Up</a>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

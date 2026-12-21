@@ -1,0 +1,278 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Sign Up | SkillSphere{% endblock %}
+
+{% block extra_css %}
+<style>
+    .signup-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 45px 20px;
+    }
+
+    .signup-card {
+        background: white;
+        width: 100%;
+        max-width: 520px;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    .signup-card h2 {
+        text-align: center;
+        color: #172554;
+        margin-bottom: 10px;
+    }
+
+    .signup-card .subtitle {
+        text-align: center;
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 17px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 7px;
+        font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        outline: none;
+        font-size: 14px;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        border-color: #2563eb;
+    }
+
+    .form-group textarea {
+        resize: vertical;
+    }
+
+    .section-heading {
+        color: #172554;
+        margin: 22px 0 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .signup-btn {
+        width: 100%;
+        padding: 13px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .signup-btn:hover {
+        background: #172554;
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .login-link a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    #student-details,
+    #trainer-details {
+        display: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="signup-container">
+    <div class="signup-card">
+
+        <h2>Create Account</h2>
+        <p class="subtitle">Join SkillSphere and start learning!</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="full_name"
+                    placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email"
+                    placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" name="phone"
+                    placeholder="Enter 10 digit phone number"
+                    inputmode="numeric" pattern="[0-9]{10}"
+                    maxlength="10" minlength="10"
+                    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Select Role</label>
+                <select name="role" id="role" required>
+                    <option value="">Select your role</option>
+                    <option value="student">Student</option>
+                    <option value="trainer">Trainer</option>
+                </select>
+            </div>
+
+            <div id="student-details">
+                <h3 class="section-heading">Student Details</h3>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select name="gender" id="gender">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" name="date_of_birth" id="date_of_birth">
+                </div>
+
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea name="address" id="address"
+                        rows="3" placeholder="Enter your address"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Qualification</label>
+                    <input type="text" name="qualification"
+                        id="qualification"
+                        placeholder="Example: BCA, BSc, BE">
+                </div>
+            </div>
+
+            <div id="trainer-details">
+                <h3 class="section-heading">Trainer Details</h3>
+
+                <div class="form-group">
+                    <label for="trainer_gender">Gender</label>
+                    <select name="trainer_gender" id="trainer_gender">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialization">Specialization</label>
+                    <input type="text" name="specialization" id="specialization"
+                        placeholder="Example: Python Development">
+                </div>
+
+                <div class="form-group">
+                    <label for="trainer_qualification">Qualification</label>
+                    <input type="text" name="trainer_qualification" id="trainer_qualification"
+                        placeholder="Example: MCA, M.Tech">
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Experience (years)</label>
+                    <input type="number" name="experience" id="experience" min="0" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="joining_date">Joining Date</label>
+                    <input type="date" name="joining_date" id="joining_date">
+                </div>
+
+                <div class="form-group">
+                    <label for="trainer_address">Address</label>
+                    <textarea name="trainer_address" id="trainer_address" rows="3"
+                        placeholder="Enter your address"></textarea>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password"
+                    placeholder="Create a password" required>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" name="confirm_password"
+                    placeholder="Confirm your password" required>
+            </div>
+
+            <button type="submit" class="signup-btn">
+                Create Account
+            </button>
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="/login/">Login</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const roleField = document.getElementById('role');
+    const studentDetails = document.getElementById('student-details');
+    const trainerDetails = document.getElementById('trainer-details');
+
+    const studentFields = ['gender', 'date_of_birth', 'address', 'qualification'];
+    const trainerFields = [
+        'trainer_gender', 'specialization', 'trainer_qualification',
+        'joining_date', 'trainer_address'
+    ];
+
+    function toggleRoleDetails() {
+        const isStudent = roleField.value === 'student';
+        const isTrainer = roleField.value === 'trainer';
+
+        studentDetails.style.display = isStudent ? 'block' : 'none';
+        trainerDetails.style.display = isTrainer ? 'block' : 'none';
+
+        studentFields.forEach(function(name) {
+            document.getElementById(name).required = isStudent;
+        });
+        trainerFields.forEach(function(name) {
+            document.getElementById(name).required = isTrainer;
+        });
+        document.getElementById('experience').required = isTrainer;
+    }
+
+    roleField.addEventListener('change', toggleRoleDetails);
+    toggleRoleDetails();
+</script>
+
+{% endblock %}

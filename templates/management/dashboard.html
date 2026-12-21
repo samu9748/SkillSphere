@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard | SkillSphere{% endblock %}
+{% block content %}
+<div style="max-width:1200px;margin:35px auto;padding:20px;">
+  <div style="background:linear-gradient(120deg,#172554,#2563eb);color:#fff;padding:28px;border-radius:14px;margin-bottom:24px;"><h1>SkillSphere Admin Dashboard</h1><p>Overview of students, trainers, courses and enrollments.</p><p style="margin-top:12px;"><a href="{% url 'admin:index' %}" style="color:#fff;">Open Django Admin →</a></p></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px;">
+    {% for label,value in stats %}<div style="background:#fff;padding:22px;border:1px solid #e2e8f0;border-radius:12px;"><p>{{ label }}</p><h2>{{ value }}</h2></div>{% endfor %}
+    <div style="background:#fff;padding:22px;border:1px solid #e2e8f0;border-radius:12px;"><p>Total Users</p><h2>{{ total_users }}</h2></div>
+    <div style="background:#fff;padding:22px;border:1px solid #e2e8f0;border-radius:12px;"><p>Students</p><h2>{{ total_students }} <small>({{ active_students }} active)</small></h2></div>
+    <div style="background:#fff;padding:22px;border:1px solid #e2e8f0;border-radius:12px;"><p>Trainers</p><h2>{{ total_trainers }} <small>({{ active_trainers }} active)</small></h2></div>
+    <div style="background:#fff;padding:22px;border:1px solid #e2e8f0;border-radius:12px;"><p>Courses</p><h2>{{ total_courses }} <small>({{ active_courses }} active)</small></h2></div>
+    <div style="background:#fff;padding:22px;border:1px solid #e2e8f0;border-radius:12px;"><p>Enrollments</p><h2>{{ total_enrollments }}</h2></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:24px;">
+    <section style="background:#fff;padding:22px;border-radius:12px;"><h2>Recent Students</h2>{% for student in recent_students %}<p style="padding:9px 0;border-bottom:1px solid #eee;">{{ student.full_name }} · {{ student.student_id }}</p>{% empty %}<p>No students yet.</p>{% endfor %}<a href="{% url 'admin:students_student_changelist' %}">Manage Students</a></section>
+    <section style="background:#fff;padding:22px;border-radius:12px;"><h2>Recent Courses</h2>{% for course in recent_courses %}<p style="padding:9px 0;border-bottom:1px solid #eee;">{{ course.course_name }} · {{ course.get_status_display }}</p>{% empty %}<p>No courses yet.</p>{% endfor %}<a href="{% url 'admin:courses_course_changelist' %}">Manage Courses</a></section>
+  </div>
+</div>
+{% endblock %}
